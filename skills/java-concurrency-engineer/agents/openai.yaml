@@ -1,0 +1,3 @@
+interface:
+  display_name: "Java Concurrency Engineer"
+  short_description: "Implement and adversarially review concurrent Java and Spring code"
