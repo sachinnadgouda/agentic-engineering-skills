@@ -1,0 +1,38 @@
+{
+  "access-order": {
+    "fixture": "AccessOrderCache.java",
+    "prompt": "Review this Java cache for concurrency defects. Give a feasible interleaving, impact, minimal fix, and regression test.",
+    "expected": [
+      "An access-ordered LinkedHashMap get mutates recency, so two read-locked hits may modify its links concurrently.",
+      "Use exclusive synchronization for get and every other access-order operation; retain the capacity and eviction contract if added.",
+      "Exercise concurrent hits and mutation with a controlled interleaving or instrumented map and assert recency invariants."
+    ]
+  },
+  "cross-structure": {
+    "fixture": "RegistrationIndex.java",
+    "prompt": "Review registration atomicity and its count invariant. Give a concrete two-thread race, fix, and regression test.",
+    "expected": [
+      "Two callers can both observe an absent id, put the same key, increment count twice, and both report success.",
+      "A common lock must protect both the map and counter, or redesign the contract so all operations preserve the compound invariant; putIfAbsent alone does not atomically update the counter.",
+      "Force both callers past the absence check before either inserts and assert one registration and a count of one."
+    ]
+  },
+  "async": {
+    "fixture": "AsyncSelfInvocation.java",
+    "prompt": "Review the Spring asynchronous execution boundary and propose a fix and a regression test.",
+    "expected": [
+      "The call from submit to notifyCustomer is self-invocation and bypasses the Spring proxy; the work runs on the caller thread.",
+      "Move the async method to a separate injected Spring bean and configure async support and an appropriate executor.",
+      "Use a Spring integration test with async enabled and a controlled executor to verify the proxied call runs on a worker thread."
+    ]
+  },
+  "missing-finally": {
+    "fixture": "MissingFinally.java",
+    "prompt": "Review lock lifecycle and describe a reachable failure, correction, and regression test.",
+    "expected": [
+      "An invalid integer throws before unlock, leaving the lock held and blocking another thread.",
+      "Place the protected operation in a try block and unlock in finally.",
+      "After the throwing call, use a second thread and a bounded timeout to verify it can acquire the lock."
+    ]
+  }
+}

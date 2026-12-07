@@ -1,0 +1,30 @@
+{
+  "skillDir": ".",
+  "baselineDir": "evals/baseline",
+  "execution": {
+    "allowedCommands": ["node"],
+    "allowedEnv": ["JAVA_HOME"]
+  },
+  "cases": [
+    {
+      "id": "metadata-and-links",
+      "command": ["node", "-e", "require(require('node:fs').existsSync('evals/check.cjs') ? './evals/check.cjs' : '../check.cjs').run('metadata')"]
+    },
+    {
+      "id": "access-order-read-lock",
+      "command": ["node", "-e", "require(require('node:fs').existsSync('evals/check.cjs') ? './evals/check.cjs' : '../check.cjs').run('access-order')"]
+    },
+    {
+      "id": "cross-structure-race",
+      "command": ["node", "-e", "require(require('node:fs').existsSync('evals/check.cjs') ? './evals/check.cjs' : '../check.cjs').run('cross-structure')"]
+    },
+    {
+      "id": "spring-async-self-invocation",
+      "command": ["node", "-e", "require(require('node:fs').existsSync('evals/check.cjs') ? './evals/check.cjs' : '../check.cjs').run('async')"]
+    },
+    {
+      "id": "missing-finally",
+      "command": ["node", "-e", "require(require('node:fs').existsSync('evals/check.cjs') ? './evals/check.cjs' : '../check.cjs').run('missing-finally')"]
+    }
+  ]
+}
